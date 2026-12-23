@@ -16,6 +16,7 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
+      --accent: #9B85FF;
       --bg: #000000;
       --surface: #1C1C1E;
       --text: #FFFFFF;
@@ -58,6 +59,16 @@
     letter-spacing: -.01em;
   }
 
+  h3 {
+    font-size: .95rem;
+    margin: 1.5rem 0 .6rem;
+    color: var(--text-secondary);
+  }
+
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.25rem; margin-top: .75rem; }
+  nav a { display: inline-block; padding: .6rem 0; font-weight: 600; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+
   .card {
     background: var(--surface);
     border: 1px solid var(--hairline);
@@ -84,17 +95,25 @@
     cursor: pointer;
     font-weight: 600;
     list-style: none;
+    padding-left: 1.1em;
+    text-indent: -1.1em;
   }
   summary::-webkit-details-marker { display: none; }
   summary::before {
     content: "›";
     display: inline-block;
     width: 1.1em;
+    text-indent: 0;
     color: var(--accent);
     font-weight: 700;
     transition: transform .15s ease;
   }
   details[open] summary::before { transform: rotate(90deg); }
+  details:last-of-type { padding-bottom: 0; }
+  summary .date { font-weight: 400; font-size: .9rem; color: var(--text-secondary); margin-left: .4rem; }
+  details ul { margin: .6rem 0 0 1.1em; padding-left: 1.1em; color: var(--text-secondary); }
+  details li + li { margin-top: .4rem; }
+  details li strong, details p strong { color: var(--text); }
   details p { margin: .6rem 0 0 1.1em; color: var(--text-secondary); }
 
   footer {
@@ -113,6 +132,11 @@
     <div class="mark">🏆</div>
     <h1>Nashume Score Tracker</h1>
     <p class="tagline">The scoreboard for game night.</p>
+    <nav aria-label="On this page">
+      <a href="#help">Questions</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#changelog">Changelog</a>
+    </nav>
   </header>
 
   <h2>Get help</h2>
@@ -126,77 +150,317 @@
     </a>
     <p style="margin:.9rem 0 0; font-size:.9rem; color:var(--text-secondary)">
       When reporting a bug, it helps to include your iPhone model, iOS version,
-      and what you were doing when it happened.
+      app version (in <strong>Settings → About</strong>), and what you were doing when it happened.
     </p>
   </div>
 
-  <h2>Common questions</h2>
+  <h2 id="help">Common questions</h2>
+
+  <h3>Keeping score</h3>
   <div class="card">
 
     <details>
-      <summary>The microphone button isn't showing up</summary>
+      <summary>Which games can I score?</summary>
       <p>
-        Voice scoring requires Apple Intelligence to be enabled on your device.
-        If it's off or your device doesn't support it, the mic button is hidden
-        and everything else works normally. Voice is also only offered for games
-        with simple point totals — Darts, Hearts, and Bank score through
-        structured round flows instead.
-      </p>
-    </details>
-
-    <details>
-      <summary>Where did my finished game go?</summary>
-      <p>
-        Games you archive move out of the active list. Tap the
-        <strong>Archived</strong> filter at the top of the Games tab to find them,
-        along with their final scores and full score history.
+        <strong>Custom</strong> works for almost anything: highest score wins, lowest
+        score wins, or first to a target. Cornhole, Fishbowl, Darts (Countdown and
+        Cricket), Hearts, and Bank each have their own scoring screen. To read the
+        rules, tap <strong>How to Play</strong> in a game's ⋯ menu.
       </p>
     </details>
 
     <details>
       <summary>How do I fix a score I entered wrong?</summary>
       <p>
-        Tap the score number itself to set an exact value, or use −/+ to adjust.
-        Every change is recorded in <strong>Score History</strong> (in the game's
-        ⋯ menu), so you can always see what changed and when.
+        In Custom games, tap the score to enter points, or use −/+ to adjust. Cornhole
+        also has <strong>Undo</strong> and <strong>Adjust Score</strong> buttons. In
+        Cricket, press and hold a number to remove a mark. Changes are listed in
+        <strong>Score History</strong>, in the game's ⋯ menu.
       </p>
     </details>
+
+    <details>
+      <summary>Can I add up several scores at once?</summary>
+      <p>
+        Yes. In a Custom game, tap a team's score and use the + − × keys to add things
+        up before you apply them. You can also type a memo, so Score History shows
+        why the score changed.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I change the rules partway through a game?</summary>
+      <p>
+        Yes. Open the game's ⋯ menu and tap <strong>Game Settings</strong>. To add or
+        remove teams, tap <strong>Manage Teams</strong> in the same menu.
+      </p>
+    </details>
+
+  </div>
+
+  <h3>Finishing a game</h3>
+  <div class="card">
+
+    <details>
+      <summary>How do I end a game?</summary>
+      <p>
+        Tap <strong>End Game</strong> in the game's ⋯ menu, or press and hold the game
+        in the Games tab. You'll see the final scores, and can tap
+        <strong>Celebrate</strong> for confetti.
+      </p>
+    </details>
+
+    <details>
+      <summary>Where did my finished game go?</summary>
+      <p>
+        Games you end move to the <strong>Ended</strong> filter at the top of the Games
+        tab, with their final scores and score history. A game that reaches its
+        target also leaves <strong>Active</strong>, even before you end it. To keep a
+        game easy to find, press and hold it and choose <strong>Pin</strong>, then
+        look under <strong>Pinned</strong>.
+      </p>
+    </details>
+
+    <details>
+      <summary>How do I play a rematch?</summary>
+      <p>
+        Tap <strong>Play Again</strong> on the results screen. The finished game is
+        saved in Ended, and a fresh one starts with the same teams and rules.
+      </p>
+    </details>
+
+    <details>
+      <summary>How do I share the final scores?</summary>
+      <p>
+        After you end a game, tap the share button on the results screen. Pick a Light
+        or Dark scorecard, then share the image. Seasonal designs appear in January,
+        February, March, July, October, November, and December.
+      </p>
+    </details>
+
+  </div>
+
+  <h3>Teams and templates</h3>
+  <div class="card">
 
     <details>
       <summary>Where are teams managed?</summary>
       <p>
-        Under <strong>Settings → Teams</strong>. Teams you create there can be
-        added to any game, and each game keeps its own scores for them.
+        Under <strong>Settings → Teams</strong>. A team can be one person or a whole
+        group. You can add the same team to any game, and each game keeps its own
+        scores.
       </p>
     </details>
 
     <details>
-      <summary>Is my data backed up or shared?</summary>
+      <summary>How do I save a setup I play often?</summary>
       <p>
-        Everything is stored locally on your device. Nashume has no account, no
-        sign-up, and no analytics or tracking. Nothing you enter leaves your
-        phone.
+        Open a game's ⋯ menu and tap <strong>Save as Template</strong>. To play it
+        again, tap <strong>Templates</strong> at the top of the Games tab and choose
+        it. Your teams and rules are filled in for you.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I change or delete a template?</summary>
+      <p>
+        Tap the menu on a template. <strong>Customize</strong> changes the setup for
+        one game. <strong>Delete Template</strong> removes it, and your games and
+        teams stay. To update a template, save a game under the same name and choose
+        <strong>Replace</strong>.
+      </p>
+    </details>
+
+  </div>
+
+  <h3>Voice and Siri</h3>
+  <div class="card">
+
+    <details>
+      <summary>The microphone button isn't showing up</summary>
+      <p>
+        Voice scoring needs a device with Apple Intelligence turned on, and a language
+        that Apple's speech recognition supports. Without them the button is hidden,
+        and everything else works normally. Voice scoring is available in Custom,
+        Fishbowl, and Cornhole games that have at least one team.
+      </p>
+    </details>
+
+    <details>
+      <summary>What can I say to score?</summary>
+      <p>
+        Tap the microphone and say something like “give Sharks 5 points” or “take 2 away
+        from Jets”. You'll see a preview before anything changes. You can also
+        describe a new game out loud when you create one.
+      </p>
+    </details>
+
+    <details>
+      <summary>What can I ask Siri?</summary>
+      <p>
+        Try “Who's winning in Nashume?”, “What's the score in Nashume?”, or “Add points
+        in Nashume”. Siri can also start a game, add a team, or end a game. You'll
+        find all of these in the Shortcuts app.
+      </p>
+    </details>
+
+  </div>
+
+  <h3>Utilities</h3>
+  <div class="card">
+
+    <details>
+      <summary>What else is in the app?</summary>
+      <p>
+        The <strong>Utilities</strong> tab has dice with saved presets, tournament
+        brackets, Team Maker for splitting people into teams, coin flips, card draws,
+        and a simple counter.
+      </p>
+    </details>
+
+  </div>
+
+  <h3>Your iPhone and your data</h3>
+  <div class="card">
+
+    <details>
+      <summary>Which iPhones does Nashume work on?</summary>
+      <p>
+        Any iPhone running iOS 26.5 or later. Voice scoring also needs Apple
+        Intelligence.
+      </p>
+    </details>
+
+    <details>
+      <summary>Does it work on iPhone Duo?</summary>
+      <p>
+        Yes, folded, partly folded, or fully open. When it's open, Games and Utilities
+        can show the list and what you picked side by side. You can fold or unfold in
+        the middle of a game without losing your place.
+      </p>
+    </details>
+
+    <details>
+      <summary>Do I need an account?</summary>
+      <p>
+        No. There's no account or sign-up, and your games, teams, and scores are stored
+        on your device. Scores only leave the app when you choose to share them.
       </p>
     </details>
 
     <details>
       <summary>Can you add a game I play?</summary>
       <p>
-        Quite possibly — send me the rules and how you normally keep score. That's
-        how several of the current game types got added.
+        Quite possibly. Send me the rules and how you normally keep score. That's how
+        several of the current game types got added.
       </p>
     </details>
 
   </div>
 
-  <h2>Privacy</h2>
+  <h2 id="privacy">Privacy</h2>
   <div class="card">
     <p style="margin:0">
-      Nashume collects nothing. All games, teams, and scores stay on your device.
+      Nashume collects nothing. All games, teams, and scores stay on your device
+      unless you share them.
       There are no accounts, no ads, no analytics, and no third-party services.
       Voice commands are processed on-device by Apple Intelligence and are not
       sent to me or stored anywhere.
     </p>
+  </div>
+
+  <h2 id="changelog">Changelog</h2>
+  <div class="card">
+
+    <details open>
+      <summary>1.3.0 <span class="date">December 21, 2026</span></summary>
+      <ul>
+        <li><strong>Game templates.</strong> Save your usual teams and rules, then start a fresh game from Templates in the Games tab.</li>
+        <li><strong>Play Again.</strong> Start a rematch with the same teams and rules. The finished game is saved in Ended.</li>
+        <li><strong>Shareable scorecards.</strong> Share the final scores as an image in Light, Dark, or a seasonal design.</li>
+        <li><strong>Longer celebrations.</strong> Confetti and gentle taps keep going until you tap Stop.</li>
+        <li><strong>What's New.</strong> See what changed after each update, or find it later in Settings.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>1.2.1 <span class="date">December 20, 2026</span></summary>
+      <ul>
+        <li>Fixed the score keypad on a closed iPhone Duo in landscape, where Clear, 0, and Delete were hidden.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>1.2.0 <span class="date">October 2026</span></summary>
+      <ul>
+        <li><strong>Made for iPhone Duo.</strong> Layouts for folded, partly folded, and fully open.</li>
+        <li>Games and Utilities can show a second column when the phone is open.</li>
+        <li>Fold or unfold in the middle of a game and stay where you were, Fishbowl timer included.</li>
+        <li>Tapping a tool in the Utilities list always switches to it, even from deep inside another tool.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>1.1.0 <span class="date">September 29, 2026</span></summary>
+      <ul>
+        <li><strong>End Game.</strong> A results screen with the final standings, and confetti for the winner if you want it.</li>
+        <li>Add up points with + − × when you enter a score.</li>
+        <li>Siri shows a standings card when you ask who’s winning.</li>
+        <li>A short tour for new players, which you can replay from Settings.</li>
+        <li>A new app icon.</li>
+        <li>Fixed ended games naming the wrong winner when the lowest score wins.</li>
+      </ul>
+    </details>
+
+  </div>
+
+  <h3>Early test versions</h3>
+  <div class="card">
+
+    <details>
+      <summary>0.2.3 <span class="date">July 2026</span></summary>
+      <ul>
+        <li>Score and set up games by voice.</li>
+        <li>Siri and Shortcuts support.</li>
+        <li>A Counter in Utilities.</li>
+        <li>Score History, with memos and rapid taps grouped together.</li>
+        <li>See how many points each team needs to take the lead.</li>
+        <li>Icons for games, and creating a team right from the team picker.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>0.2.2 <span class="date">July 2026</span></summary>
+      <ul>
+        <li>Tournament brackets, Team Maker, coin flips, and card draws.</li>
+        <li>Saved dice presets.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>0.2.1 <span class="date">June 2026</span></summary>
+      <ul>
+        <li>Redesigned Hearts scoring and Fishbowl round scores.</li>
+        <li>Teams no longer change places while you’re still tapping.</li>
+        <li>Haptics when you score and roll dice.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>0.2.0 <span class="date">June 2026</span></summary>
+      <ul>
+        <li>A new look for games, scoring, and utilities.</li>
+        <li>Redesigned Bank and Darts.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>0.1.0 <span class="date">June 2026</span></summary>
+      <ul>
+        <li>The first version, with Custom, Cornhole, Fishbowl, Darts, Hearts, and Bank, plus a dice roller.</li>
+      </ul>
+    </details>
+
   </div>
 
   <footer>
